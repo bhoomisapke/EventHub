@@ -1357,3 +1357,110 @@
   }
 
 }
+
+
+
+/* QR CODE — FIXED SIZE */
+.qr-code {
+  width: 88px;
+  height: 88px;
+  min-width: 88px;
+  padding: 4px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #ffffff;
+  border: 3px solid #ffffff;
+  border-radius: 8px;
+}
+
+.qr-code img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.qr-code span {
+  color: #10152C;
+  font-size: 9px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.qr-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ticket-verification {
+  gap: 12px;
+}
+
+.registration {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.registration strong {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* Improve readability
+.ticket-detail span,
+.ticket-venue span,
+.registration > span,
+.student-ticket-name span {
+  font-size: 8px;
+}
+
+.ticket-detail strong,
+.ticket-venue strong,
+.student-ticket-name strong {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* Keep the ticket within the screen */
+/* .ticket-modal {
+  overflow-y: auto;
+}
+
+.ticket-modal-container {
+  width: min(450px, 94vw);
+  max-height: calc(100vh - 30px);
+  overflow-y: auto;
+  border-radius: 25px;
+  scrollbar-width: thin;
+}
+
+.ticket-close {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+} */ 
+
+@media (max-width: 430px) {
+  .qr-code {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+  }
+
+  .registration strong {
+    font-size: 9px;
+  }
+
+  /* .ticket-detail strong,
+  .ticket-venue strong,
+  .student-ticket-name strong {
+    font-size: 10px;
+  } */
+}

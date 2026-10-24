@@ -12,7 +12,7 @@ import {
 
 import "./MyTickets.css";
 
-const API_URL = "http://127.0.0.1:8000/api";
+const API_URL = `http://${window.location.hostname}:8000/api`;
 
 const MyTickets = () => {
   const [tickets, setTickets] = useState([]);
@@ -654,19 +654,25 @@ const MyTickets = () => {
                 <div className="ticket-verification">
 
                   <div className="qr-area">
-
-                    <div className="qr-code">
-                      <QrCode
-                        size={88}
-                        strokeWidth={1.4}
-                      />
-                    </div>
+                      <div className="qr-code">
+                        {selectedTicket.qr_code ? (
+                          <img
+                            src={selectedTicket.qr_code}
+                            alt={`QR code for ${selectedTicket.ticket_number}`}
+                          />
+                        ) : (
+                          <span>QR unavailable</span>
+                        )}
+                      </div>
 
                     <span>
                       SCAN AT ENTRY
                     </span>
 
                   </div>
+
+                  
+
 
                   <div className="registration">
 
