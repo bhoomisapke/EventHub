@@ -1432,43 +1432,49 @@ setEvents(upcomingEvents);
 
             </div>
 
-            <div className="category-grid">
+           <div className="category-grid">
+  {categories.map((category, index) => {
+    // Support either "title" or "name" from the Django API.
+    const categoryName =
+      category.title || category.name || category.category_name || "";
 
-              {categories.map((category) => (
+    return (
+      <div
+        className="category-item reveal show"
+        key={category.id ?? categoryName ?? index}
+        onClick={() =>
+          navigate(
+            `/events?category=${encodeURIComponent(categoryName)}`
+          )
+        }
+        role="button"
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            navigate(
+              `/events?category=${encodeURIComponent(categoryName)}`
+            );
+          }
+        }}
+      >
+        <div className="category-symbol">
+          {category.icon || "✦"}
+        </div>
 
-              <div
-  className="category-item reveal show"
-  key={category.title}
-  onClick={() =>
-    navigate(
-      `/events?category=${encodeURIComponent(category.title)}`
-    )
-  }
-  role="button"
-  tabIndex={0}
->
+        <h3>
+          {categoryName || "Category"}
+        </h3>
 
-                 <div className="category-symbol">
-                  {category.icon ? category.icon : "✦"}
-                </div>
+        <p>
+          {category.description || "Explore exciting college events."}
+        </p>
 
-                  <h3>
-                    {category.title}
-                  </h3>
-
-                  <p>
-                    {category.description}
-                  </p>
-
-                  <span>
-                    Explore →
-                  </span>
-
-                </div>
-
-              ))}
-
-            </div>
+        <span>Explore →</span>
+      </div>
+    );
+  })}
+</div>
 
           </section>
 
