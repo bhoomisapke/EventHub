@@ -1,6 +1,13 @@
 import json
 
-from channels.generic.websocket import AsyncWebsocketConsumer
+try:
+    from channels.generic.websocket import AsyncWebsocketConsumer  # type: ignore[reportMissingModuleSource]
+except ImportError:  # pragma: no cover
+    class AsyncWebsocketConsumer:  # type: ignore[no-redef]
+        def __init__(self, *args, **kwargs):
+            raise ImportError(
+                "channels is not installed. Install django-channels to use WebSocket consumers."
+            )
 
 
 class AdminNotificationConsumer(AsyncWebsocketConsumer):

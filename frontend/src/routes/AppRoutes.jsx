@@ -37,13 +37,14 @@ import Events from "../pages/public/Events.jsx";
 // =====================================================
 
 import OrganizerDashboard from "../pages/organizer/Dashboard.jsx";
-import OrganizerEventDetails from "../pages/organizer/OrganizerEventDetails.jsx";
+import OrganizerEventDetails from "../pages/organizer/organizerEventDetails.jsx";
 import CreateEvent from "../pages/organizer/CreateEvent.jsx";
 import MyEvents from "../pages/organizer/MyEvents.jsx";
 import EditEvent from "../pages/organizer/EditEvent.jsx";
 import Participants from "../pages/organizer/Participants.jsx";
 import OrganizerProfile from "../pages/organizer/Profile.jsx";
 import Feedback from "../pages/organizer/Feedback.jsx";
+import CertificateCustomization from "../pages/organizer/CertificateCustomization.jsx";
 
 // =====================================================
 // AUTH
@@ -249,11 +250,21 @@ const AppRoutes = () => {
         element={<OrganizerLayout />}
       >
 
+        {/* =================================================
+            ORGANIZER DASHBOARD
+            URL: /organizer/dashboard
+            ================================================= */}
+
         {/* Organizer Dashboard */}
         <Route
           path="dashboard"
           element={<OrganizerDashboard />}
         />
+
+        {/* =================================================
+            ORGANIZER EVENT DETAILS
+            URL: /organizer/events/:id
+            ================================================= */}
 
         {/* Organizer Event Details */}
         <Route
@@ -261,11 +272,31 @@ const AppRoutes = () => {
           element={<OrganizerEventDetails />}
         />
 
+        {/* =================================================
+            CERTIFICATE CUSTOMIZATION
+            URL: /organizer/events/:id/certificate-template
+            ================================================= */}
+
+        <Route
+          path="events/:id/certificate-template"
+          element={<CertificateCustomization />}
+        />
+
+        {/* =================================================
+            CREATE EVENT
+            URL: /organizer/create-event
+            ================================================= */}
+
         {/* Create Event */}
         <Route
           path="create-event"
           element={<CreateEvent />}
         />
+
+        {/* =================================================
+            MY EVENTS
+            URL: /organizer/events
+            ================================================= */}
 
         {/* My Events */}
         <Route
@@ -273,11 +304,21 @@ const AppRoutes = () => {
           element={<MyEvents />}
         />
 
+        {/* =================================================
+            EDIT EVENT
+            URL: /organizer/events/:id/edit
+            ================================================= */}
+
         {/* Edit Event */}
         <Route
           path="events/:id/edit"
           element={<EditEvent />}
         />
+
+        {/* =================================================
+            ALL EVENT PARTICIPANTS
+            URL: /organizer/participants
+            ================================================= */}
 
         {/* All Participants */}
         <Route
@@ -285,17 +326,32 @@ const AppRoutes = () => {
           element={<Participants />}
         />
 
+        {/* =================================================
+            EVENT-SPECIFIC PARTICIPANTS
+            URL: /organizer/events/:id/participants
+            ================================================= */}
+
         {/* Event-specific Participants */}
         <Route
           path="events/:id/participants"
           element={<Participants />}
         />
 
+        {/* =================================================
+            ORGANIZER FEEDBACK
+            URL: /organizer/feedback
+            ================================================= */}
+
         {/* Organizer Feedback */}
         <Route
           path="feedback"
           element={<Feedback />}
         />
+
+        {/* =================================================
+            ORGANIZER PROFILE
+            URL: /organizer/profile
+            ================================================= */}
 
         {/* Organizer Profile */}
         <Route
