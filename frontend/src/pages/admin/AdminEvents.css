@@ -789,3 +789,245 @@
     height: 200px;
   }
 }
+
+/* =========================================================
+   CUSTOM DELETE CONFIRMATION MODAL
+   Added styles only — existing design remains unchanged
+========================================================= */
+
+.admin-delete-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(11, 18, 48, 0.65);
+  backdrop-filter: blur(5px);
+  animation: adminFadeIn 0.2s ease;
+}
+
+.admin-delete-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  border: 1px solid #f1d5d9;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #10152c;
+  box-shadow: 0 25px 70px rgba(11, 18, 48, 0.25);
+  animation: adminModalIn 0.25s ease;
+}
+
+.admin-delete-modal h2 {
+  margin: 14px 0 8px;
+  color: #0b1230;
+  font-size: 22px;
+}
+
+.admin-delete-modal p {
+  margin: 0;
+  color: #697184;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.admin-delete-icon {
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: #fff1f2;
+  color: #be123c;
+}
+
+.admin-delete-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.admin-delete-cancel,
+.admin-delete-confirm {
+  min-height: 42px;
+  padding: 0 17px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-delete-cancel {
+  border: 1px solid #ded9e1;
+  background: #ffffff;
+  color: #374151;
+}
+
+.admin-delete-cancel:hover {
+  background: #f7f3ee;
+}
+
+.admin-delete-confirm {
+  border: 1px solid #be123c;
+  background: #be123c;
+  color: #ffffff;
+}
+
+.admin-delete-confirm:hover {
+  background: #9f1239;
+  transform: translateY(-1px);
+}
+
+.admin-delete-confirm:disabled,
+.admin-delete-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================================
+   CUSTOM SUCCESS / ERROR NOTIFICATION
+========================================================= */
+
+.admin-event-notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 10000;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(390px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #10152c;
+  box-shadow: 0 15px 40px rgba(11, 18, 48, 0.18);
+  animation: adminToastIn 0.3s ease;
+}
+
+.admin-event-notification.success {
+  border-left: 4px solid #16a34a;
+}
+
+.admin-event-notification.error {
+  border-left: 4px solid #dc2626;
+}
+
+.admin-event-notification-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+}
+
+.admin-event-notification.success .admin-event-notification-icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.admin-event-notification.error .admin-event-notification-icon {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.admin-event-notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-event-notification-content strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #0b1230;
+  font-size: 14px;
+}
+
+.admin-event-notification-content p {
+  margin: 0;
+  color: #697184;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.admin-event-notification-close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #697184;
+  cursor: pointer;
+}
+
+.admin-event-notification-close:hover {
+  background: #f3f4f6;
+  color: #10152c;
+}
+
+/* Animations */
+
+@keyframes adminFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes adminModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes adminToastIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 480px) {
+  .admin-delete-modal {
+    padding: 22px;
+  }
+
+  .admin-delete-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .admin-delete-cancel,
+  .admin-delete-confirm {
+    width: 100%;
+  }
+
+  .admin-event-notification {
+    top: 12px;
+    right: 16px;
+  }
+}
