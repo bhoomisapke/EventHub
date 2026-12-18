@@ -6,13 +6,13 @@ import {
   Ticket,
   CheckCircle2,
   X,
-  QrCode,
+  // QrCode,
   UserRound,
 } from "lucide-react";
 
 import "./MyTickets.css";
 
-const API_URL = `http://${window.location.hostname}:8000/api`;
+const API_URL = "http://127.0.0.1:8000/api";
 
 const MyTickets = () => {
   const [tickets, setTickets] = useState([]);
@@ -650,54 +650,14 @@ const MyTickets = () => {
                   <span />
                 </div>
 
-                {/* QR + TICKET NUMBER */}
-                <div className="ticket-verification">
+        {/* TICKET NUMBER */}
+<div className="registration">
+  <strong>
+    {selectedTicket.ticket_number || "Not available"}
+  </strong>
+</div>
 
-                  <div className="qr-area">
-                      <div className="qr-code">
-                        {selectedTicket.qr_code ? (
-                          <img
-                            src={selectedTicket.qr_code}
-                            alt={`QR code for ${selectedTicket.ticket_number}`}
-                          />
-                        ) : (
-                          <span>QR unavailable</span>
-                        )}
-                      </div>
-
-                    <span>
-                      SCAN AT ENTRY
-                    </span>
-
-                  </div>
-
-                  
-
-
-                  <div className="registration">
-
-                    <span>
-                      TICKET NUMBER
-                    </span>
-
-                    <strong>
-                      {selectedTicket.ticket_number ||
-                        "Not available"}
-                    </strong>
-
-                    <div className="verified">
-
-                      <CheckCircle2 size={13} />
-
-                      {getStatusText(
-                        selectedTicket.status
-                      ).toUpperCase()}
-
-                    </div>
-
-                  </div>
-
-                </div>
+             
 
                 {/* STUDENT */}
                 <div className="student-ticket-info">
